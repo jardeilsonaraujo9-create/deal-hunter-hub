@@ -1,147 +1,132 @@
-import { createFileRoute } from "@tanstack/react-router";
+import React, { useState, useEffect } from "react";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Grupo VIP de Ofertas" },
-      { name: "description", content: "Tenha acesso diário aos maiores cupons escondidos, bugs de preço e promoções secretas com até 80% de desconto." },
-      { property: "og:title", content: "Grupo VIP de Ofertas" },
-      { property: "og:description", content: "Tenha acesso diário aos maiores cupons escondidos, bugs de preço e promoções secretas com até 80% de desconto." },
-    ],
-  }),
-  component: Index,
-});
+const CHECKOUT_PRINCIPAL = "https://SEU-LINK-LOGZZ-127-AQUI";
+const CHECKOUT_RESGATE = "https://SEU-LINK-LOGZZ-97-AQUI";
 
-function Index() {
+const Index = () => {
+  const [showPopup, setShowPopup] = useState(false);
+
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState === "visible") {
+        const t = sessionStorage.getItem("ck_t");
+        if (t && !sessionStorage.getItem("ck_p")) {
+          const s = (Date.now() - Number(t)) / 1000;
+          if (s > 2 && s < 45) {
+            setShowPopup(true);
+            sessionStorage.setItem("ck_p", "1");
+          }
+        }
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  const irCheckout = () => {
+    sessionStorage.setItem("ck_t", Date.now().toString());
+    window.location.href = CHECKOUT_PRINCIPAL;
+  };
+
   return (
-    <div className="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
-      {/* Navbar Minimalista */}
-      <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="bg-gradient-to-r from-orange-500 to-yellow-500 text-transparent bg-clip-text font-black text-xl tracking-tight">VIP</span>
-            <span className="text-xs uppercase tracking-widest bg-slate-900 px-2 py-1 rounded text-slate-400 border border-slate-800">Achadinhos</span>
-          </div>
-          <div className="flex gap-3 text-xs text-slate-400">
-            <span className="flex items-center gap-1"><i className="fa-solid fa-circle text-emerald-500 text-[8px] animate-pulse"></i> Grupo Ativo</span>
-          </div>
+    <div className="min-h-screen bg-gray-100 text-gray-900 font-sans antialiased">
+      <header className="bg-[#0F4C3A] text-white py-3 px-4 sticky top-0 z-40 shadow">
+        <div className="max-w-2xl mx-auto flex items-center justify-between">
+          <span className="font-bold text-base">
+            <b className="bg-amber-400 text-[#0F4C3A] text-xs px-2 py-0.5 rounded mr-2">SAÚDE</b>
+            Portal Viver Bem
+          </span>
+          <span className="text-xs text-emerald-100">Edição Nacional</span>
         </div>
       </header>
 
-      {/* Seção Hero */}
-      <main className="max-w-3xl mx-auto px-4 py-12 md:py-20 text-center">
-        {/* Alerta de Escassez */}
-        <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full text-xs text-amber-400 font-medium mb-6 animate-bounce">
-          <i className="fa-solid fa-bolt"></i> Vagas limitadas para novos membros hoje
+      <main className="max-w-2xl mx-auto bg-white px-4 sm:px-8 py-6 shadow-sm space-y-5">
+        <div className="border-b pb-4">
+          <span className="text-xs font-bold uppercase text-emerald-700">Nutrição & Bem-Estar</span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight mt-1 mb-2">
+            Por que o açafrão comum de cozinha quase não faz efeito no corpo — e o truque com pimenta-preta que multiplica sua absorção em até 20x
+          </h1>
+          <p className="text-gray-600 text-base mb-3">
+            Entenda por que milhares de brasileiros acima dos 35 anos estão trocando o pó comum por essa combinação concentrada logo ao acordar para ter mais leveza e disposição.
+          </p>
+          <p className="text-xs text-gray-500">Por <b>Redação Bem-Estar</b> • Atualizado hoje • Leitura de 2 min</p>
         </div>
 
-        {/* Headline Principal */}
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mx-auto mb-6">
-          Pare de rasgar dinheiro pagando <span className="bg-gradient-to-r from-orange-500 via-yellow-500 to-emerald-500 text-transparent bg-clip-text">preço cheio</span> na Shopee e Mercado Livre!
-        </h1>
+        <figure>
+          <img src="/curcuma-editorial.jpg" alt="Cúrcuma com pimenta-preta" className="w-full rounded-lg" />
+          <figcaption className="text-xs text-gray-500 mt-1 italic">
+            A união entre curcumina concentrada e piperina muda completamente o aproveitamento nutricional.
+          </figcaption>
+        </figure>
 
-        {/* Subheadline */}
-        <p className="text-base md:text-lg text-slate-400 max-w-xl mx-auto mb-10 leading-relaxed">
-          Tenha acesso diário aos maiores cupons escondidos, bugs de preço e promoções secretas com até <span className="text-slate-200 font-semibold underline decoration-emerald-500 decoration-2">80% de desconto</span> antes que o estoque acabe.
-        </p>
-
-        {/* CTA Principal */}
-        <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl max-w-lg mx-auto mb-16">
-          <p className="text-xs uppercase tracking-wider text-slate-400 font-bold mb-4">Clique abaixo para entrar gratuitamente</p>
-
-          {/* COLOQUE SEU LINK DO WHATSAPP NO 'href' ABAIXO */}
-          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-lg p-4 rounded-xl shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-1 active:translate-y-0 duration-200">
-            <i className="fa-brands fa-whatsapp text-2xl"></i>
-            QUERO ENTRAR NO GRUPO VIP GRÁTIS
-          </a>
-
-          <div className="flex justify-center items-center gap-6 mt-4 text-xs text-slate-500">
-            <span><i className="fa-solid fa-lock text-emerald-500"></i> Grupo Silencioso</span>
-            <span><i className="fa-solid fa-check text-emerald-500"></i> 100% Gratuito</span>
-          </div>
-        </div>
-
-        {/* Seção de Benefícios (Cards) */}
-        <section className="text-left mb-16">
-          <h2 className="text-xl md:text-2xl font-bold text-center mb-8">Por que você precisa estar no nosso grupo?</h2>
-
-          <div className="grid md:grid-cols-2 gap-4">
-            {/* Card 1 */}
-            <div className="bg-slate-900/50 border border-slate-900 p-5 rounded-xl flex gap-4">
-              <div className="text-orange-500 text-xl pt-1"><i className="fa-solid fa-ticket"></i></div>
-              <div>
-                <h3 className="font-bold text-slate-200 mb-1">Cupons Exclusivos</h3>
-                <p className="text-sm text-slate-400">Códigos de desconto especiais que não aparecem na página inicial dos aplicativos.</p>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-slate-900/50 border border-slate-900 p-5 rounded-xl flex gap-4">
-              <div className="text-yellow-500 text-xl pt-1"><i className="fa-solid fa-bug"></i></div>
-              <div>
-                <h3 className="font-bold text-slate-200 mb-1">Achadinhos e Bugs</h3>
-                <p className="text-sm text-slate-400">Erros cometidos por vendedores que despencam o preço dos produtos por poucos minutos.</p>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-slate-900/50 border border-slate-900 p-5 rounded-xl flex gap-4">
-              <div className="text-emerald-500 text-xl pt-1"><i className="fa-solid fa-truck-fast"></i></div>
-              <div>
-                <h3 className="font-bold text-slate-200 mb-1">Filtro de Frete Grátis</h3>
-                <p className="text-sm text-slate-400">Nossa equipe garimpa e prioriza apenas anúncios que oferecem entrega gratuita.</p>
-              </div>
-            </div>
-
-            {/* Card 4 */}
-            <div className="bg-slate-900/50 border border-slate-900 p-5 rounded-xl flex gap-4">
-              <div className="text-blue-500 text-xl pt-1"><i className="fa-solid fa-shield-halved"></i></div>
-              <div>
-                <h3 className="font-bold text-slate-200 mb-1">Links 100% Seguros</h3>
-                <p className="text-sm text-slate-400">Zero spam. Você só recebe links oficiais direcionados para dentro da Shopee ou Mercado Livre.</p>
-              </div>
-            </div>
+        <section className="space-y-3 text-base leading-relaxed text-gray-800">
+          <p>
+            Muita gente usa açafrão-da-terra (cúrcuma) na comida ou na água todos os dias, mas sente que não muda quase nada na disposição ou na sensação de corpo travado ao levantar da cama.
+          </p>
+          <p>
+            O motivo é simples: <b>a curcumina pura é eliminada muito rápido pelo organismo</b> antes mesmo de ser aproveitada. Para resolver isso sem tomar litros de chá amargo, fórmulas concentradas uniram dois ativos em cápsulas práticas:
+          </p>
+          <div className="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-lg space-y-2 text-sm sm:text-base">
+            <p>✅ <b>Extrato Concentrado de Cúrcuma:</b> Alta pureza na medida diária ideal para o equilíbrio do corpo.</p>
+            <p>✅ <b>Piperina (Pimenta-Preta):</b> Ativador natural que ajuda o organismo a absorver até <b>20x mais</b> os compostos da cúrcuma.</p>
+            <p>✅ <b>Rotina Simples:</b> Apenas 2 cápsulas com água pela manhã, sem sabor forte.</p>
           </div>
         </section>
 
-        {/* Como Funciona */}
-        <section className="bg-slate-900/30 border border-slate-900/80 rounded-2xl p-6 md:p-8 text-left mb-16">
-          <h2 className="text-xl md:text-2xl font-bold text-center mb-8">Como funciona o passo a passo?</h2>
-
-          <div className="space-y-6 max-w-md mx-auto">
-            <div className="flex gap-4 items-start">
-              <div className="bg-orange-500 text-slate-950 font-black rounded-lg w-8 h-8 flex items-center justify-center shrink-0">1</div>
-              <p className="text-sm text-slate-300 pt-1">Você entra no grupo clicando no botão desta página. O acesso não custa nada.</p>
-            </div>
-            <div className="flex gap-4 items-start">
-              <div className="bg-yellow-500 text-slate-950 font-black rounded-lg w-8 h-8 flex items-center justify-center shrink-0">2</div>
-              <p className="text-sm text-slate-300 pt-1">Nossa equipe passa o dia inteiro monitorando os sites para encontrar as melhores oportunidades reais.</p>
-            </div>
-            <div className="flex gap-4 items-start">
-              <div className="bg-emerald-500 text-slate-950 font-black rounded-lg w-8 h-8 flex items-center justify-center shrink-0">3</div>
-              <p className="text-sm text-slate-300 pt-1">Nós enviamos o link direto. Você clica, finaliza a compra direto no app oficial e economiza muito.</p>
-            </div>
-          </div>
+        <section className="space-y-3 text-base leading-relaxed text-gray-800">
+          <h2 className="text-xl font-bold">Por que o "Pague Só ao Receber" virou tendência</h2>
+          <p>
+            Além da fórmula concentrada, o envio com <b>Pagamento na Entrega</b> permite agendar o pedido sem cartão de crédito e pagar somente quando o entregador chega na sua porta.
+          </p>
+          <blockquote className="bg-gray-50 border rounded-xl p-4 text-sm text-gray-700 italic">
+            "Eu já tinha tentado shot matinal com cúrcuma em pó e não via diferença. Com a versão concentrada com pimenta-preta, na segunda semana já acordei bem mais leve. E só paguei na hora que recebi em casa."
+            <footer className="not-italic font-bold text-gray-900 mt-2">Mariana S., 48 anos • ✓ Compra verificada</footer>
+          </blockquote>
         </section>
 
-        {/* CTA Final */}
-        <section className="max-w-lg mx-auto">
-          <h2 className="text-xl font-bold mb-4 text-amber-400"><i className="fa-solid fa-triangle-exclamation"></i> Atenção: O grupo lota rápido</h2>
-          <p className="text-sm text-slate-400 mb-6">O WhatsApp tem um limite estrito de membros por grupo. Garanta seu lugar agora antes que o acesso seja fechado para novos membros.</p>
-
-          {/* COLOQUE SEU LINK DO WHATSAPP NO 'href' ABAIXO */}
-          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-slate-100 hover:bg-white text-slate-950 font-bold p-4 rounded-xl transition-all transform hover:-translate-y-1 active:translate-y-0 duration-200">
-            <i className="fa-brands fa-whatsapp text-xl text-emerald-600"></i>
-            GARANTIR MINHA VAGA GRATUITA
-          </a>
+        <section className="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 text-center space-y-3">
+          <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">
+            Consulta de Estoque por CEP
+          </span>
+          <h3 className="text-xl font-extrabold">Verifique envio com Pagamento na Entrega</h3>
+          <p className="text-sm text-gray-700">
+            Lote promocional de <b>1 Pote Completo (30 dias)</b> com <b>Frete Grátis</b> e pagamento 100% na entrega por apenas <b>R$ 127,00</b>.
+          </p>
+          <img onClick={irCheckout} src="/curcuma-pote.png" alt="Pote Cúrcuma" className="max-w-[220px] mx-auto rounded-lg cursor-pointer" />
+          <button onClick={irCheckout} className="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
+            VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔
+          </button>
+          <p className="text-xs text-gray-600">🔒 Sem cartão adiantado • 🚚 Frete Grátis praças atendidas</p>
         </section>
+
+        <footer className="pt-4 border-t text-center text-[11px] text-gray-400">
+          Conteúdo informativo sobre nutrição e bem-estar. Suplementos não substituem orientação médica.
+        </footer>
       </main>
 
-      {/* Rodapé */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-600">
-        <p className="mb-2">Este site não possui vínculo direto com as empresas Shopee ou Mercado Livre.</p>
-        <p>&copy; 2026 Achadinhos VIP - Todos os direitos reservados.</p>
-      </footer>
+      {showPopup && (
+        <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 text-center border-2 border-amber-400 space-y-3">
+            <h3 className="text-xl font-black text-red-600">⚠️ ESPERE! Você ganhou R$ 30,00 OFF!</h3>
+            <p className="text-sm text-gray-600">
+              Vimos que você voltou antes de concluir. Liberamos uma condição única de primeira compra para testar hoje:
+            </p>
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <span className="text-xs text-gray-500 line-through block">De R$ 127,00</span>
+              <span className="text-2xl font-black text-emerald-700">Por apenas R$ 97,00</span>
+              <span className="text-xs text-emerald-800 block">Pagamento 100% na Entrega + Frete Grátis!</span>
+            </div>
+            <button onClick={() => (window.location.href = CHECKOUT_RESGATE)} className="w-full bg-[#16A34A] text-white font-extrabold py-3.5 px-4 rounded-xl shadow cursor-pointer">
+              APROVEITAR DESCONTO DE R$ 30 AGORA ➔
+            </button>
+            <button onClick={() => setShowPopup(false)} className="text-xs text-gray-400 underline block mx-auto">
+              Não quero desconto, fechar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
-}
+};
+
+export default Index;
