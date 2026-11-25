@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 
-const CHECKOUT_PRINCIPAL = "https://SEU-LINK-LOGZZ-127-AQUI";
-const CHECKOUT_RESGATE = "https://SEU-LINK-LOGZZ-97-AQUI";
+const CHECKOUT_PRINCIPAL = "https://logzz.com.br";
+const CHECKOUT_RESGATE = "https://entrega.logzz.com.br/pay/memprrx47/vdzve-oferta-relampago";
 
-const Index = () => {
+function HomePage() {
   const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
@@ -127,6 +128,8 @@ const Index = () => {
       )}
     </div>
   );
-};
+}
 
-export default Index;
+export const Route = createFileRoute("/")({
+  component: HomePage,
+});
