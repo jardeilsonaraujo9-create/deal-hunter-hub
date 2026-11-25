@@ -7,10 +7,12 @@ const LINK_97 = `${BASE}/promocao-de-hj`;
 
 function HomePage() {
   const [showPopup, setShowPopup] = useState(false);
+  const [prog, setProg] = useState(0);
 
   useEffect(() => {
     const onVis = () => {
       if (document.visibilityState === "visible") {
+        setProg(0);
         const t = sessionStorage.getItem("ck_t");
         if (t && !sessionStorage.getItem("ck_p")) {
           const s = (Date.now() - Number(t)) / 1000;
@@ -25,8 +27,16 @@ function HomePage() {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  const marcarSaida = () => {
-    sessionStorage.setItem("ck_t", Date.now().toString());
+  const irCheckout = (url: string, salvarTempo = false) => {
+    if (prog > 0) return;
+    if (salvarTempo) sessionStorage.setItem("ck_t", Date.now().toString());
+    setProg(15);
+    const iv = setInterval(() => setProg((p) => (p < 92 ? p + 18 : 95)), 120);
+    setTimeout(() => {
+      clearInterval(iv);
+      setProg(100);
+      window.location.href = url;
+    }, 650);
   };
 
   return (
@@ -75,13 +85,13 @@ function HomePage() {
         </section>
 
         <section className="space-y-3 text-base leading-relaxed text-gray-800">
-          <h2 className="text-xl font-bold">Por que o "Pague Só ao Receber" virou tendência</h2>
+          <h2 className="text-xl font-bold">O que quem adotou a rotina relata nas primeiras semanas</h2>
           <p>
-            Além da fórmula concentrada, o envio com <b>Pagamento na Entrega</b> permite agendar o pedido sem cartão de crédito e pagar somente quando o entregador chega na sua porta.
+            Diferente do pó comum de cozinha, quem passa a usar a versão concentrada com piperina costuma notar a diferença justamente na constância — como é fácil de tomar todos os dias, os relatos de mais disposição logo ao acordar se multiplicaram.
           </p>
           <blockquote className="bg-gray-50 border rounded-xl p-4 text-sm text-gray-700 italic space-y-3">
             <p>
-              "Eu já tinha tentado shot matinal com cúrcuma em pó e não via diferença. Com a versão concentrada com pimenta-preta, na segunda semana já acordei bem mais leve. E só paguei na hora que recebi em casa."
+              "Eu já tinha tentado shot matinal com cúrcuma em pó e não via diferença. Com a versão concentrada com pimenta-preta, na segunda semana já acordei bem mais leve. E o melhor foi poder pedir sem medo, porque só paguei na hora que recebi em casa."
             </p>
             <div className="flex items-center gap-3 not-italic">
               <img src="/cliente-mariana.jpg" alt="Mariana S." className="w-12 h-12 rounded-full object-cover border border-emerald-500" />
@@ -91,6 +101,9 @@ function HomePage() {
               </div>
             </div>
           </blockquote>
+          <p>
+            Com o aumento dessa procura, a distribuidora oficial passou a enviar os lotes direto para a casa do consumidor no modelo de <b>Pagamento na Entrega</b> — sem precisar digitar cartão ou pagar nada antes de receber o pote lacrado em mãos:
+          </p>
         </section>
 
         <section className="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 text-center space-y-3">
@@ -101,12 +114,17 @@ function HomePage() {
           <p className="text-sm text-gray-700">
             Lote promocional de <b>1 Pote Completo (30 dias)</b> com <b>Frete Grátis</b> e pagamento 100% na entrega por apenas <b>R$ 127,00</b>.
           </p>
-          <a href={LINK_127} onClick={marcarSaida} className="block max-w-[240px] mx-auto">
+          <div onClick={() => irCheckout(LINK_127, true)} className="block max-w-[240px] mx-auto cursor-pointer">
             <video src="/curcuma-pote.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
-          </a>
-          <a href={LINK_127} onClick={marcarSaida} className="block w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg">
-            VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔
-          </a>
+          </div>
+          <button onClick={() => irCheckout(LINK_127, true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
+            {prog > 0 ? `CONSULTANDO ESTOQUE... ${prog}%` : "VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔"}
+          </button>
+          {prog > 0 && (
+            <div className="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+              <div className="bg-emerald-600 h-2.5 transition-all duration-150" style={{ width: `${prog}%` }} />
+            </div>
+          )}
           <p className="text-xs text-gray-600">🔒 Sem cartão adiantado • 🚚 Frete Grátis praças atendidas</p>
         </section>
 
@@ -127,9 +145,9 @@ function HomePage() {
               <span className="text-2xl font-black text-emerald-700">Por apenas R$ 97,00</span>
               <span className="text-xs text-emerald-800 block">Pagamento 100% na Entrega + Frete Grátis!</span>
             </div>
-            <a href={LINK_97} className="block w-full bg-[#16A34A] text-white font-extrabold py-3.5 px-4 rounded-xl shadow">
-              APROVEITAR DESCONTO DE R$ 30 AGORA ➔
-            </a>
+            <button onClick={() => irCheckout(LINK_97, false)} className="w-full bg-[#16A34A] active:scale-95 transition-transform text-white font-extrabold py-3.5 px-4 rounded-xl shadow cursor-pointer">
+              {prog > 0 ? `LIBERANDO DESCONTO... ${prog}%` : "APROVEITAR DESCONTO DE R$ 30 AGORA ➔"}
+            </button>
             <button onClick={() => setShowPopup(false)} className="text-xs text-gray-400 underline block mx-auto">
               Não quero desconto, fechar
             </button>
