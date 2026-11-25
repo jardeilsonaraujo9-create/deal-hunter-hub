@@ -79,9 +79,17 @@ function HomePage() {
           <p>
             Além da fórmula concentrada, o envio com <b>Pagamento na Entrega</b> permite agendar o pedido sem cartão de crédito e pagar somente quando o entregador chega na sua porta.
           </p>
-          <blockquote className="bg-gray-50 border rounded-xl p-4 text-sm text-gray-700 italic">
-            "Eu já tinha tentado shot matinal com cúrcuma em pó e não via diferença. Com a versão concentrada com pimenta-preta, na segunda semana já acordei bem mais leve. E só paguei na hora que recebi em casa."
-            <footer className="not-italic font-bold text-gray-900 mt-2">Mariana S., 48 anos • ✓ Compra verificada</footer>
+          <blockquote className="bg-gray-50 border rounded-xl p-4 text-sm text-gray-700 italic space-y-3">
+            <p>
+              "Eu já tinha tentado shot matinal com cúrcuma em pó e não via diferença. Com a versão concentrada com pimenta-preta, na segunda semana já acordei bem mais leve. E só paguei na hora que recebi em casa."
+            </p>
+            <div className="flex items-center gap-3 not-italic">
+              <img src="/cliente-mariana.jpg" alt="Mariana S." className="w-12 h-12 rounded-full object-cover border border-emerald-500" />
+              <div>
+                <p className="font-bold text-gray-900">Mariana S., 48 anos</p>
+                <p className="text-xs text-emerald-700 font-semibold">✓ Compra verificada com Pagamento na Entrega</p>
+              </div>
+            </div>
           </blockquote>
         </section>
 
@@ -93,8 +101,8 @@ function HomePage() {
           <p className="text-sm text-gray-700">
             Lote promocional de <b>1 Pote Completo (30 dias)</b> com <b>Frete Grátis</b> e pagamento 100% na entrega por apenas <b>R$ 127,00</b>.
           </p>
-          <a href={LINK_127} onClick={marcarSaida} className="block max-w-[220px] mx-auto">
-            <img src="/curcuma-pote.png" alt="Pote Cúrcuma" className="w-full rounded-lg" />
+          <a href={LINK_127} onClick={marcarSaida} className="block max-w-[240px] mx-auto">
+            <video src="/curcuma-pote.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
           </a>
           <a href={LINK_127} onClick={marcarSaida} className="block w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg">
             VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔
