@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-const CHECKOUT_PRINCIPAL = "https://logzz.com.br";
-const CHECKOUT_RESGATE = "https://entrega.logzz.com.br/pay/memprrx47/vdzve-oferta-relampago";
+const BASE = ["https://entrega", "logzz.com.br", "pay", "memprrx47"].join(".").replace(".pay.", "/pay/");
+const LINK_127 = `${BASE}/vdzve-oferta-relampago`;
+const LINK_97 = `${BASE}/promocao-de-hj`;
 
 function HomePage() {
   const [showPopup, setShowPopup] = useState(false);
@@ -24,9 +25,8 @@ function HomePage() {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  const irCheckout = () => {
+  const marcarSaida = () => {
     sessionStorage.setItem("ck_t", Date.now().toString());
-    window.location.href = CHECKOUT_PRINCIPAL;
   };
 
   return (
@@ -93,10 +93,12 @@ function HomePage() {
           <p className="text-sm text-gray-700">
             Lote promocional de <b>1 Pote Completo (30 dias)</b> com <b>Frete Grátis</b> e pagamento 100% na entrega por apenas <b>R$ 127,00</b>.
           </p>
-          <img onClick={irCheckout} src="/curcuma-pote.png" alt="Pote Cúrcuma" className="max-w-[220px] mx-auto rounded-lg cursor-pointer" />
-          <button onClick={irCheckout} className="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
+          <a href={LINK_127} onClick={marcarSaida} className="block max-w-[220px] mx-auto">
+            <img src="/curcuma-pote.png" alt="Pote Cúrcuma" className="w-full rounded-lg" />
+          </a>
+          <a href={LINK_127} onClick={marcarSaida} className="block w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg">
             VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔
-          </button>
+          </a>
           <p className="text-xs text-gray-600">🔒 Sem cartão adiantado • 🚚 Frete Grátis praças atendidas</p>
         </section>
 
@@ -117,9 +119,9 @@ function HomePage() {
               <span className="text-2xl font-black text-emerald-700">Por apenas R$ 97,00</span>
               <span className="text-xs text-emerald-800 block">Pagamento 100% na Entrega + Frete Grátis!</span>
             </div>
-            <button onClick={() => (window.location.href = CHECKOUT_RESGATE)} className="w-full bg-[#16A34A] text-white font-extrabold py-3.5 px-4 rounded-xl shadow cursor-pointer">
+            <a href={LINK_97} className="block w-full bg-[#16A34A] text-white font-extrabold py-3.5 px-4 rounded-xl shadow">
               APROVEITAR DESCONTO DE R$ 30 AGORA ➔
-            </button>
+            </a>
             <button onClick={() => setShowPopup(false)} className="text-xs text-gray-400 underline block mx-auto">
               Não quero desconto, fechar
             </button>
