@@ -74,8 +74,8 @@ function HomePage() {
       const t = l.createElement(r) as HTMLScriptElement;
       t.async = true;
       t.src = "https://clarity.ms" + i;
-      const y = l.getElementsByTagName(r)[0];
-      y?.parentNode?.insertBefore(t, y);
+            document.head.appendChild(t);
+
     })(window, document, "clarity", "script", "zktwaydz1q");
   }, []);
 
