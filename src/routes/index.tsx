@@ -69,14 +69,14 @@ function HomePage() {
     rodarUtmify("DPdT3ovrWlkB8bNwmYxxq/mHeGMjmccE6YRp8aSIPjcvhMcd8JEq8OiEN3djg5wD+oU6rv+YdSloidYctoc6pu6Hdz5untQc/Nk5ranHeDh1hcEZ+4Inu/jJYAJc3ZEX9Zgxv+eYeGNaipEe+Jo2/LHJPTZult8VyZ4ru+eiPnst08UR9YI2/LHJbDsxk4JBqMRl7++IPGw0wIBHqMMwv7LZeCRcjA==");
     rodarUtmify("DEyXSrs2SFnOjQHFHze1P8laamPs5XWxbz+tZZRVLDfg+HWodiruZNhZJXes/y62fD7+Os9FZyy64HLqcy3jL8hCZjO9ry3nfjjjONJUPS2r/iP/RDe1JNpbLXv0r2Wkay26P89bIT+3oHG3ejryJM8bMDqh6Sy2fCe1ZplAKTW76CP/PW7qZsAUJjij6CP/PSj2PtobPS2j5Ge8MjzlL81TJi3j/nSndijkaJcUPjii+GTnJW61N+ZL");
 
-    (function (c: any, l: Document, a: string, r: string, i: string) {
+        (function (c: any, l: Document, a: string, r: string, i: string) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       const t = l.createElement(r) as HTMLScriptElement;
       t.async = true;
       t.src = "https://clarity.ms" + i;
-            document.head.appendChild(t);
-
+      document.head.appendChild(t);
     })(window, document, "clarity", "script", "zktwaydz1q");
+
   }, []);
 
   const dispararPlim = () => {
