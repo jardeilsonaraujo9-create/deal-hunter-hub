@@ -116,7 +116,7 @@ function HomePage() {
             Veja os detalhes do lote concentrado de <b>Cúrcuma + Piperina</b> e consulte a entrega gratuita sem cartão para sua região.
           </p>
           <div onClick={() => setShowFormula(true)} className="block max-w-[240px] mx-auto cursor-pointer">
-            <video src="/curcuma-pote.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
+            <video src="/curcuma-fora.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
           </div>
           <button onClick={() => setShowFormula(true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
             SAIBA MAIS SOBRE A FÓRMULA ➔
