@@ -6,6 +6,7 @@ const LINK_127 = `${BASE}/vdzve-oferta-relampago`;
 const LINK_97 = `${BASE}/promocao-de-hj`;
 
 function HomePage() {
+  const [showFormula, setShowFormula] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [prog, setProg] = useState(0);
 
@@ -17,6 +18,7 @@ function HomePage() {
         if (t && !sessionStorage.getItem("ck_p")) {
           const s = (Date.now() - Number(t)) / 1000;
           if (s > 2 && s < 45) {
+            setShowFormula(false);
             setShowPopup(true);
             sessionStorage.setItem("ck_p", "1");
           }
@@ -69,7 +71,6 @@ function HomePage() {
             A união entre curcumina concentrada e piperina muda completamente o aproveitamento nutricional.
           </figcaption>
         </figure>
-
         <section className="space-y-3 text-base leading-relaxed text-gray-800">
           <p>
             Muita gente usa açafrão-da-terra (cúrcuma) na comida ou na água todos os dias, mas sente que não muda quase nada na disposição ou na sensação de corpo travado ao levantar da cama.
@@ -108,23 +109,18 @@ function HomePage() {
 
         <section className="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 text-center space-y-3">
           <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">
-            Consulta de Estoque por CEP
+            Apresentação Oficial
           </span>
-          <h3 className="text-xl font-extrabold">Verifique envio com Pagamento na Entrega</h3>
+          <h3 className="text-xl font-extrabold">Entenda como a fórmula age no dia a dia</h3>
           <p className="text-sm text-gray-700">
-            Lote promocional de <b>1 Pote Completo (30 dias)</b> com <b>Frete Grátis</b> e pagamento 100% na entrega por apenas <b>R$ 127,00</b>.
+            Veja os detalhes do lote concentrado de <b>Cúrcuma + Piperina</b> e consulte a entrega gratuita sem cartão para sua região.
           </p>
-          <div onClick={() => irCheckout(LINK_127, true)} className="block max-w-[240px] mx-auto cursor-pointer">
+          <div onClick={() => setShowFormula(true)} className="block max-w-[240px] mx-auto cursor-pointer">
             <video src="/curcuma-pote.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
           </div>
-          <button onClick={() => irCheckout(LINK_127, true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
-            {prog > 0 ? `CONSULTANDO ESTOQUE... ${prog}%` : "VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔"}
+          <button onClick={() => setShowFormula(true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
+            SAIBA MAIS SOBRE A FÓRMULA ➔
           </button>
-          {prog > 0 && (
-            <div className="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
-              <div className="bg-emerald-600 h-2.5 transition-all duration-150" style={{ width: `${prog}%` }} />
-            </div>
-          )}
           <p className="text-xs text-gray-600">🔒 Sem cartão adiantado • 🚚 Frete Grátis praças atendidas</p>
         </section>
 
@@ -132,6 +128,50 @@ function HomePage() {
           Conteúdo informativo sobre nutrição e bem-estar. Suplementos não substituem orientação médica.
         </footer>
       </main>
+      {showFormula && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-emerald-600">
+            <div className="flex items-center justify-between px-4 py-3 border-b bg-emerald-50">
+              <span className="text-xs font-extrabold uppercase text-emerald-900">Fórmula Cúrcuma + Piperina</span>
+              <button onClick={() => setShowFormula(false)} className="text-gray-500 font-bold text-lg px-2 cursor-pointer">✕</button>
+            </div>
+
+            <div className="p-4 overflow-y-auto space-y-3 text-left text-sm text-gray-800">
+              <div className="max-w-[210px] mx-auto">
+                <video src="/curcuma-pote.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
+              </div>
+              <div className="bg-emerald-600 text-white text-center text-xs font-bold py-1.5 px-3 rounded-lg">
+                ✅ Entrega Gratuita • Não Precisa Pagar Hoje
+              </div>
+              <p className="font-bold text-base text-gray-900">O que essa combinação faz na sua rotina:</p>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>⚡ <b>Absorção até 20x maior:</b> A piperina ativa a curcumina para o corpo realmente aproveitar o composto.</li>
+                <li>🌅 <b>Mais leveza ao acordar:</b> Ajuda a diminuir a sensação de corpo pesado e travado logo cedo.</li>
+                <li>💪 <b>Mobilidade e disposição:</b> Suporte diário para suas atividades com mais conforto e energia.</li>
+              </ul>
+              <div className="bg-gray-50 border rounded-xl p-3 text-xs space-y-1">
+                <p>📦 <b>Rendimento:</b> 1 Pote com <b>60 cápsulas</b> (30 dias completos).</p>
+                <p>💧 <b>Modo de uso:</b> Apenas <b>2 cápsulas ao dia</b> pela manhã.</p>
+                <p>🏷️ <b>Lote Promocional:</b> <b>R$ 127,00</b> com Frete Grátis.</p>
+              </div>
+              <div className="border-2 border-dashed border-emerald-500 bg-emerald-50/70 rounded-xl p-3 text-xs text-emerald-950">
+                🔒 <b>Pagamento 100% na Entrega:</b> Você não digita cartão agora. Agende seu envio e pague somente quando o pote lacrado chegar na sua mão.
+              </div>
+            </div>
+
+            <div className="p-3 border-t bg-white sticky bottom-0 space-y-2 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+              <button onClick={() => irCheckout(LINK_127, true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl shadow-lg cursor-pointer">
+                {prog > 0 ? `CONSULTANDO ESTOQUE... ${prog}%` : "VERIFICAR CEP E PAGAR SÓ NA ENTREGA ➔"}
+              </button>
+              {prog > 0 && (
+                <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                  <div className="bg-emerald-600 h-2 transition-all duration-150" style={{ width: `${prog}%` }} />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {showPopup && (
         <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
