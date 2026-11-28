@@ -174,7 +174,8 @@ function HomePage() {
               <img src="/cliente-mariana.jpg" alt="Mariana S." className="w-12 h-12 rounded-full object-cover border border-emerald-500" />
               <div>
                 <p className="font-bold text-gray-900">Mariana S., 48 anos</p>
-                <p className="text-xs text-emerald-700 font-semibold">✓ Compra verificada com Pagamento na Entrega</p>
+                <p className="text-xs text-emerald-700 font-semibold">Pediu via Pagamento na Entrega</p>
+
               </div>
             </div>
           </blockquote>
