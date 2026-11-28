@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const BASE = ["https://entrega", "logzz.com.br", "pay", "memprrx47"].join(".").replace(".pay.", "/pay/");
@@ -16,42 +16,74 @@ const ENTREGAS = [
   { nome: "Luciana G. (São Bernardo - SP)", qtd: "3 potes entregues", tempo: "há 21 minutos" },
 ];
 
-const tocarPlim = () => {
-  try {
-    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(880, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.25);
-  } catch {}
-};
-
 function HomePage() {
   const [showFormula, setShowFormula] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [prog, setProg] = useState(0);
   const [idxEntrega, setIdxEntrega] = useState(0);
+  const [mostrarNotif, setMostrarNotif] = useState(false);
+  const [piscando, setPiscando] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const dispararPlim = () => {
+    try {
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.28);
+    } catch {}
+  };
 
   const abrirFormula = () => {
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      if (AudioCtx && !audioCtxRef.current) {
+        audioCtxRef.current = new AudioCtx();
+      }
+      if (audioCtxRef.current?.state === "suspended") {
+        audioCtxRef.current.resume();
+      }
+    } catch {}
+    setMostrarNotif(false);
+    setPiscando(false);
+    setIdxEntrega(0);
     setShowFormula(true);
-    tocarPlim();
   };
 
   useEffect(() => {
-    if (!showFormula) return;
-    const timer = setInterval(() => {
+    if (!showFormula) {
+      setMostrarNotif(false);
+      setPiscando(false);
+      return;
+    }
+
+    const delayInicial = setTimeout(() => {
+      setMostrarNotif(true);
+      setPiscando(true);
+      dispararPlim();
+      setTimeout(() => setPiscando(false), 1800);
+    }, 1000);
+
+    const rotacao = setInterval(() => {
       setIdxEntrega((prev) => (prev + 1) % ENTREGAS.length);
-    }, 4000);
-    return () => clearInterval(timer);
+      setPiscando(true);
+      setTimeout(() => setPiscando(false), 1200);
+    }, 4500);
+
+    return () => {
+      clearTimeout(delayInicial);
+      clearInterval(rotacao);
+    };
   }, [showFormula]);
 
   useEffect(() => {
@@ -188,17 +220,26 @@ function HomePage() {
                 ✅ Entrega Gratuita • Não Precisa Pagar Hoje
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2.5 text-xs">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
-                <div className="leading-tight">
-                  <p className="font-bold text-gray-900">
-                    {ENTREGAS[idxEntrega].nome} — <span className="text-emerald-700">{ENTREGAS[idxEntrega].qtd}</span>
-                  </p>
-                  <p className="text-[11px] text-gray-600">
-                    Pago somente na entrega • {ENTREGAS[idxEntrega].tempo}
-                  </p>
+              {mostrarNotif && (
+                <div
+                  className={`bg-emerald-100 border-2 border-emerald-500 rounded-xl px-3 py-2.5 flex items-center gap-2.5 text-xs shadow-sm transition-all ${
+                    piscando ? "animate-pulse ring-2 ring-emerald-400" : ""
+                  }`}
+                >
+                  <span className="relative flex h-3 w-3 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-600" />
+                  </span>
+                  <div className="leading-tight">
+                    <p className="font-extrabold text-emerald-950">
+                      {ENTREGAS[idxEntrega].nome} — <span className="text-emerald-700">{ENTREGAS[idxEntrega].qtd}</span>
+                    </p>
+                    <p className="text-[11px] font-medium text-emerald-900">
+                      Pago somente na entrega • {ENTREGAS[idxEntrega].tempo}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <p className="font-bold text-base text-gray-900">O que essa combinação faz na sua rotina:</p>
               <ul className="space-y-2 text-xs sm:text-sm">
