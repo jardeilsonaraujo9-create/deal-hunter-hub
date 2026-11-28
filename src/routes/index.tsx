@@ -73,7 +73,7 @@ function HomePage() {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       const t = l.createElement(r) as HTMLScriptElement;
       t.async = true;
-      t.src = "https://clarity.ms" + i;
+      t.src = "https://clarity.ms/tag/" + i;
       document.head.appendChild(t);
     })(window, document, "clarity", "script", "zktwaydz1q");
 
