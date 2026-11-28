@@ -5,10 +5,54 @@ const BASE = ["https://entrega", "logzz.com.br", "pay", "memprrx47"].join(".").r
 const LINK_127 = `${BASE}/vdzve-oferta-relampago`;
 const LINK_97 = `${BASE}/promocao-de-hj`;
 
+const ENTREGAS = [
+  { nome: "Marcos R. (São Paulo - SP)", qtd: "2 potes entregues", tempo: "há 2 minutos" },
+  { nome: "Cláudia M. (Campinas - SP)", qtd: "1 pote entregue", tempo: "há 4 minutos" },
+  { nome: "Roberto S. (Guarulhos - SP)", qtd: "3 potes entregues", tempo: "há 6 minutos" },
+  { nome: "Sônia A. (Santo André - SP)", qtd: "2 potes entregues", tempo: "há 9 minutos" },
+  { nome: "Carlos E. (Osasco - SP)", qtd: "1 pote entregue", tempo: "há 11 minutos" },
+  { nome: "Patrícia L. (Sorocaba - SP)", qtd: "2 potes entregues", tempo: "há 14 minutos" },
+  { nome: "Antônio F. (Ribeirão Preto - SP)", qtd: "1 pote entregue", tempo: "há 17 minutos" },
+  { nome: "Luciana G. (São Bernardo - SP)", qtd: "3 potes entregues", tempo: "há 21 minutos" },
+];
+
+const tocarPlim = () => {
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.25);
+  } catch {}
+};
+
 function HomePage() {
   const [showFormula, setShowFormula] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [prog, setProg] = useState(0);
+  const [idxEntrega, setIdxEntrega] = useState(0);
+
+  const abrirFormula = () => {
+    setShowFormula(true);
+    tocarPlim();
+  };
+
+  useEffect(() => {
+    if (!showFormula) return;
+    const timer = setInterval(() => {
+      setIdxEntrega((prev) => (prev + 1) % ENTREGAS.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [showFormula]);
 
   useEffect(() => {
     const onVis = () => {
@@ -115,10 +159,10 @@ function HomePage() {
           <p className="text-sm text-gray-700">
             Veja os detalhes do lote concentrado de <b>Cúrcuma + Piperina</b> e consulte a entrega gratuita sem cartão para sua região.
           </p>
-          <div onClick={() => setShowFormula(true)} className="block max-w-[240px] mx-auto cursor-pointer">
+          <div onClick={abrirFormula} className="block max-w-[240px] mx-auto cursor-pointer">
             <video src="/curcuma-fora.mp4" autoPlay loop muted playsInline className="w-full rounded-xl shadow" />
           </div>
-          <button onClick={() => setShowFormula(true)} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
+          <button onClick={abrirFormula} className="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-transform text-white font-extrabold text-base py-4 px-5 rounded-xl shadow-lg cursor-pointer">
             SAIBA MAIS SOBRE A FÓRMULA ➔
           </button>
           <p className="text-xs text-gray-600">🔒 Sem cartão adiantado • 🚚 Frete Grátis praças atendidas</p>
@@ -143,6 +187,19 @@ function HomePage() {
               <div className="bg-emerald-600 text-white text-center text-xs font-bold py-1.5 px-3 rounded-lg">
                 ✅ Entrega Gratuita • Não Precisa Pagar Hoje
               </div>
+
+              <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2.5 text-xs">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
+                <div className="leading-tight">
+                  <p className="font-bold text-gray-900">
+                    {ENTREGAS[idxEntrega].nome} — <span className="text-emerald-700">{ENTREGAS[idxEntrega].qtd}</span>
+                  </p>
+                  <p className="text-[11px] text-gray-600">
+                    Pago somente na entrega • {ENTREGAS[idxEntrega].tempo}
+                  </p>
+                </div>
+              </div>
+
               <p className="font-bold text-base text-gray-900">O que essa combinação faz na sua rotina:</p>
               <ul className="space-y-2 text-xs sm:text-sm">
                 <li>⚡ <b>Absorção até 20x maior:</b> A piperina ativa a curcumina para o corpo realmente aproveitar o composto.</li>
