@@ -364,12 +364,11 @@ function HomePage() {
     </div>
   );
 }
-
 export const Route = createFileRoute("/")({
   head: () => ({
     scripts: [
       {
-        children: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://clarity.ms"+i;y=l.getElementsByTagName(r);y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zktwaydz1q");`,
+        children: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r);y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zkyqxu5lpv");`,
       },
     ],
   }),
